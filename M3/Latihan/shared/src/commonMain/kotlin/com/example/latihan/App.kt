@@ -20,6 +20,10 @@ import org.jetbrains.compose.resources.painterResource
 import latihan.shared.generated.resources.Res
 import latihan.shared.generated.resources.compose_multiplatform
 
+private fun tampilkanSapaan() {
+    SapaanPelapor(nama = "Niken")
+}
+
 @Composable
 @Preview
 fun App() {
@@ -32,7 +36,7 @@ fun App() {
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            SapaanPelapor(nama = "Niken")
+            tampilkanSapaan()
             Button(onClick = { showContent = !showContent }) {
                 Text("Click me!")
             }

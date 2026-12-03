@@ -4,12 +4,6 @@ import kotlin.time.measureTime
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
-import model.Laporan
-
-private suspend fun ambilDetail(): Laporan {
-    delay(1_000)
-    return Laporan(7, "Proyektor mati", "GKU 1 R201", null)
-}
 
 private suspend fun ambilRiwayat(waktuTungguMs: Long = 1_500): List<String> {
     delay(waktuTungguMs)
@@ -19,19 +13,19 @@ private suspend fun ambilRiwayat(waktuTungguMs: Long = 1_500): List<String> {
 suspend fun main() {
     val bersamaan = measureTime {
         coroutineScope {
-            val detail = async { ambilDetail() }
+            val detail = async { muatDetail() }
             val riwayat = async { ambilRiwayat() }
             detail.await()
             riwayat.await()
         }
     }
     val berurutan = measureTime {
-        ambilDetail()
+        muatDetail()
         ambilRiwayat()
     }
     val langsungAwait = measureTime {
         coroutineScope {
-            async { ambilDetail() }.await()
+            async { muatDetail() }.await()
             async { ambilRiwayat(waktuTungguMs = 800) }.await()
         }
     }

@@ -1,21 +1,15 @@
 package alur
 
 import kotlin.time.measureTime
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filter
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
+import model.Laporan
 import model.StatusLaporan
 import model.label
 
 suspend fun main() {
-    val aliran = flow {
-        emit(StatusLaporan.Baru)
-        delay(500)
-        emit(StatusLaporan.Diproses("Pak Joko"))
-        delay(500)
-        emit(StatusLaporan.Selesai("Proyektor diganti"))
-    }
+    val laporan = Laporan(7, "Proyektor mati", "GKU 1 R201", null)
+    val aliran = SumberLaporanPalsu().pantau(laporan).map { it.status }
 
     println("Collect pertama")
     val pertama = measureTime {

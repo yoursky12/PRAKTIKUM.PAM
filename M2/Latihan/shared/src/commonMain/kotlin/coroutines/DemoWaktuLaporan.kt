@@ -11,8 +11,8 @@ private suspend fun ambilDetail(): Laporan {
     return Laporan(7, "Proyektor mati", "GKU 1 R201", null)
 }
 
-private suspend fun ambilRiwayat(): List<String> {
-    delay(1_500)
+private suspend fun ambilRiwayat(waktuTungguMs: Long = 1_500): List<String> {
+    delay(waktuTungguMs)
     return listOf("Laporan diterima")
 }
 
@@ -29,7 +29,14 @@ suspend fun main() {
         ambilDetail()
         ambilRiwayat()
     }
+    val langsungAwait = measureTime {
+        coroutineScope {
+            async { ambilDetail() }.await()
+            async { ambilRiwayat(waktuTungguMs = 800) }.await()
+        }
+    }
 
     println("Bersamaan: ${bersamaan.inWholeMilliseconds} ms")
     println("Berurutan: ${berurutan.inWholeMilliseconds} ms")
+    println("Langsung await (riwayat 800 ms): ${langsungAwait.inWholeMilliseconds} ms")
 }

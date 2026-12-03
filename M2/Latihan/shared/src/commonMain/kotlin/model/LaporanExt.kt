@@ -8,3 +8,5 @@ fun StatusLaporan.label(): String = when (this) {
 }
 
 fun Laporan.ringkas(): String = "#$id $judul, $lokasi"
+
+fun Laporan.adaFoto(): Boolean = !fotoUrl.isNullOrBlank()

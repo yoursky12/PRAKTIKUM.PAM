@@ -8,6 +8,8 @@ plugins {
 }
 
 kotlin {
+    jvm("desktop")
+
     listOf(
         iosArm64(),
         iosSimulatorArm64()
@@ -41,6 +43,11 @@ kotlin {
         }
     }
     sourceSets {
+        val desktopMain by getting {
+            dependencies {
+                implementation(compose.desktop.currentOs)
+            }
+        }
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.compose.uiTooling)
@@ -61,6 +68,12 @@ kotlin {
         getByName("androidDeviceTest").dependencies {
             implementation(libs.androidx.testRunner)
         }
+    }
+}
+
+compose.desktop {
+    application {
+        mainClass = "com.example.latihan.MainKt"
     }
 }
 

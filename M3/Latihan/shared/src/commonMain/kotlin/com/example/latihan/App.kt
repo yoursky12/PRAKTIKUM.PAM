@@ -14,6 +14,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.latihan.ui.SapaanPelapor
 import org.jetbrains.compose.resources.painterResource
 
 import latihan.shared.generated.resources.Res
@@ -31,6 +32,7 @@ fun App() {
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            SapaanPelapor(nama = "Niken")
             Button(onClick = { showContent = !showContent }) {
                 Text("Click me!")
             }

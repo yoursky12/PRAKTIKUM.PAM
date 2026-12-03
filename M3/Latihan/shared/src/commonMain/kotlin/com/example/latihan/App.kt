@@ -15,12 +15,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.latihan.ui.SapaanPelapor
+import com.example.latihan.ui.TombolAksi
 import org.jetbrains.compose.resources.painterResource
 
 import latihan.shared.generated.resources.Res
 import latihan.shared.generated.resources.compose_multiplatform
 
-private fun tampilkanSapaan() {
+@Composable
+private fun TampilkanSapaan() {
     SapaanPelapor(nama = "Niken")
 }
 
@@ -36,7 +38,8 @@ fun App() {
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            tampilkanSapaan()
+            TampilkanSapaan()
+            TombolAksi()
             Button(onClick = { showContent = !showContent }) {
                 Text("Click me!")
             }

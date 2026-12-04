@@ -16,12 +16,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.latihan.ui.ContohModifier
 import com.example.latihan.ui.LayarDaftar
+import com.example.latihan.ui.LayarKartuLaporan
 import com.example.latihan.ui.SapaanPelapor
 import com.example.latihan.ui.TombolAksi
 import org.jetbrains.compose.resources.painterResource
 
 import latihan.shared.generated.resources.Res
 import latihan.shared.generated.resources.compose_multiplatform
+
+private val contohLaporan = listOf(
+    Laporan("Proyektor mati", "GKU 1 R201", "08.10"),
+    Laporan("AC mati", "GKU 2 R305", "09.20", status = StatusLaporan.Diproses),
+    Laporan("Keran bocor", "Perpustakaan", "10.30", status = StatusLaporan.Selesai)
+)
 
 @Composable
 private fun TampilkanSapaan() {
@@ -33,13 +40,14 @@ private fun TampilkanSapaan() {
 fun App() {
     MaterialTheme {
         var bukaDaftar by remember { mutableStateOf(false) }
+        var bukaKartu by remember { mutableStateOf(false) }
+        if (bukaKartu) {
+            LayarKartuLaporan(contohLaporan, kembali = { bukaKartu = false })
+            return@MaterialTheme
+        }
         if (bukaDaftar) {
             LayarDaftar(
-                semua = listOf(
-                    Laporan("Proyektor mati", "GKU 1 R201", "08.10"),
-                    Laporan("AC mati", "GKU 2 R305", "09.20"),
-                    Laporan("Keran bocor", "Perpustakaan", "10.30")
-                ),
+                semua = contohLaporan,
                 kembali = { bukaDaftar = false }
             )
             return@MaterialTheme
@@ -57,6 +65,9 @@ fun App() {
             ContohModifier()
             Button(onClick = { bukaDaftar = true }) {
                 Text("Buka daftar laporan")
+            }
+            Button(onClick = { bukaKartu = true }) {
+                Text("Buka contoh kartu")
             }
             Button(onClick = { showContent = !showContent }) {
                 Text("Click me!")

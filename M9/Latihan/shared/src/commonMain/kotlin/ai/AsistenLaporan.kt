@@ -19,3 +19,12 @@ class AsistenPalsu : AsistenLaporan {
         )
     }
 }
+
+class AsistenGagal(
+    private val pesan: String = "Koneksi ke layanan AI gagal",
+) : AsistenLaporan {
+    override suspend fun sarankan(isi: String): Result<SaranLaporan> {
+        delay(500)
+        return Result.failure(RuntimeException(pesan))
+    }
+}

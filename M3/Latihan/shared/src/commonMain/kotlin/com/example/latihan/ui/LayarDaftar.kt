@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -30,6 +31,7 @@ private val pengaturanJarak = listOf(
 @Composable
 fun LayarDaftar(semua: List<Laporan>, kembali: () -> Unit) {
     var pilihan by remember { mutableIntStateOf(0) }
+    var labelDiAtas by remember { mutableStateOf(true) }
 
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.safeContentPadding()) {
@@ -46,15 +48,25 @@ fun LayarDaftar(semua: List<Laporan>, kembali: () -> Unit) {
             ) {
                 Text("LaporKampus", fontSize = 28.sp)
                 Text("${semua.size} laporan aktif", color = Color.Gray)
-                semua.take(3).forEach { laporan ->
+                semua.take(3).forEachIndexed { index, laporan ->
                     Column {
                         Text(laporan.judul, style = MaterialTheme.typography.bodyLarge)
                         BarisLokasi(lokasi = laporan.lokasi, waktu = laporan.waktu)
+                        if (index == 0) {
+                            FotoLaporan(laporan, labelDiAtas)
+                        }
                     }
                 }
             }
-            TextButton(onClick = kembali) {
-                Text("Kembali")
+            Row {
+                TextButton(onClick = kembali) {
+                    Text("Kembali")
+                }
+                if (semua.isNotEmpty()) {
+                    TextButton(onClick = { labelDiAtas = !labelDiAtas }) {
+                        Text("Tukar urutan Box")
+                    }
+                }
             }
         }
     }

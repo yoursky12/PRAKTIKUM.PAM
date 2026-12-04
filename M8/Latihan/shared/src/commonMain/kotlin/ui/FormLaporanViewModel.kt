@@ -40,6 +40,10 @@ class FormLaporanViewModel(
         simpanDrafOtomatis()
     }
 
+    fun lampirkanFoto(foto: ByteArray?) {
+        _uiState.update { it.copy(foto = foto) }
+    }
+
     private fun simpanDrafOtomatis() {
         if (sumber is SumberLaporanOffline) {
             val state = _uiState.value

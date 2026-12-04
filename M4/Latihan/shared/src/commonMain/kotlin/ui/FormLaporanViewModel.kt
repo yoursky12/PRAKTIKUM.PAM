@@ -2,6 +2,8 @@ package ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import data.Laporan
+import data.PenyimpananLaporan
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -29,6 +31,13 @@ class FormLaporanViewModel : ViewModel() {
 
         viewModelScope.launch {
             delay(800)
+            PenyimpananLaporan.tambah(
+                Laporan(
+                    judul = stateSebelumKirim.judul,
+                    lokasi = stateSebelumKirim.lokasi,
+                    prioritas = stateSebelumKirim.prioritas,
+                ),
+            )
             _uiState.value = FormLaporanUiState(pesan = "Laporan terkirim")
         }
     }

@@ -1,32 +1,33 @@
 package ui
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import data.PenyimpananLaporan
 
 @Composable
 fun DaftarLaporanScreen(
+    vm: DaftarViewModel,
     bukaDetail: (Int) -> Unit = {},
     bukaForm: () -> Unit = {},
 ) {
-    val daftar by PenyimpananLaporan.daftar.collectAsState()
+    val state by vm.uiState.collectAsState()
 
     Column(
         modifier = Modifier
@@ -54,15 +55,38 @@ fun DaftarLaporanScreen(
             }
         }
 
-        if (daftar.isEmpty()) {
-            Text("Belum ada laporan")
-        } else {
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                itemsIndexed(daftar) { _, laporan ->
-                    KartuLaporan(
-                        laporan = laporan,
-                        onKlik = { bukaDetail(laporan.id) },
+        when (val s = state) {
+            DaftarUiState.Memuat -> {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    CircularProgressIndicator()
+                }
+            }
+
+            is DaftarUiState.Berhasil -> {
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    items(s.daftar, key = { it.id }) { laporan ->
+                        KartuLaporan(
+                            laporan = laporan,
+                            onKlik = { bukaDetail(laporan.id) },
+                        )
+                    }
+                }
+            }
+
+            is DaftarUiState.Gagal -> {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text = s.pesan,
+                        color = MaterialTheme.colorScheme.error,
                     )
+                    Button(onClick = vm::muat) {
+                        Text("Coba lagi")
+                    }
                 }
             }
         }

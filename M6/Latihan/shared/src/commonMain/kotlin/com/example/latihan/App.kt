@@ -10,9 +10,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
+import data.Laporan
+import data.Sumber
+import data.SumberLaporanJaringan
+import data.network.LaporanApi
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -27,6 +32,7 @@ import navigation.RuteProfil
 import navigation.TAB
 import navigation.pindahTab
 import ui.DaftarLaporanScreen
+import ui.DaftarViewModel
 import ui.DetailLaporanScreen
 import ui.DetailViewModel
 import ui.FormLaporanScreen
@@ -37,6 +43,7 @@ import ui.LayarProfil
 @Preview
 fun App() {
     MaterialTheme {
+        val sumber: Sumber<Laporan> = remember { SumberLaporanJaringan(LaporanApi()) }
         val nav = rememberNavController()
 
         Scaffold(
@@ -67,7 +74,10 @@ fun App() {
                 modifier = Modifier.padding(padding),
             ) {
                 composable<RuteBeranda> {
+                    val vm = viewModel { DaftarViewModel(sumber) }
+
                     DaftarLaporanScreen(
+                        vm = vm,
                         bukaDetail = { id ->
                             nav.navigate(RuteDetail(id))
                         },

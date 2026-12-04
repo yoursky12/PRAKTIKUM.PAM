@@ -16,6 +16,18 @@ class SumberLaporanOffline(
 ) : Sumber<Laporan> {
 
     private val q = db.laporanQueries
+    private val qDraf = db.drafQueries
+
+    fun ambilDraf(): Pair<String, String>? =
+        qDraf.ambil().executeAsOneOrNull()?.let { it.judul to it.lokasi }
+
+    fun simpanDraf(judul: String, lokasi: String) {
+        qDraf.simpan(judul = judul, lokasi = lokasi)
+    }
+
+    fun hapusDraf() {
+        qDraf.hapus()
+    }
 
     fun pantauSemua(): Flow<List<Laporan>> =
         q.semua().asFlow().mapToList(Dispatchers.Default).map { baris ->

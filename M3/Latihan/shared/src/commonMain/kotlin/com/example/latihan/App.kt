@@ -14,6 +14,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.latihan.ui.ContohModifier
 import com.example.latihan.ui.LayarDaftar
 import com.example.latihan.ui.SapaanPelapor
 import com.example.latihan.ui.TombolAksi
@@ -53,6 +54,7 @@ fun App() {
         ) {
             TampilkanSapaan()
             TombolAksi()
+            ContohModifier()
             Button(onClick = { bukaDaftar = true }) {
                 Text("Buka daftar laporan")
             }

@@ -34,7 +34,11 @@ fun App() {
         var bukaDaftar by remember { mutableStateOf(false) }
         if (bukaDaftar) {
             LayarDaftar(
-                semua = listOf("Proyektor mati", "AC mati", "Keran bocor"),
+                semua = listOf(
+                    Laporan("Proyektor mati", "GKU 1 R201", "08.10"),
+                    Laporan("AC mati", "GKU 2 R305", "09.20"),
+                    Laporan("Keran bocor", "Perpustakaan", "10.30")
+                ),
                 kembali = { bukaDaftar = false }
             )
             return@MaterialTheme

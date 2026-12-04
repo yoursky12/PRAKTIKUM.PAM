@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.latihan.Laporan
 
 private val pengaturanJarak = listOf(
     "spacedBy" to Arrangement.spacedBy(12.dp),
@@ -27,7 +28,7 @@ private val pengaturanJarak = listOf(
 )
 
 @Composable
-fun LayarDaftar(semua: List<String>, kembali: () -> Unit) {
+fun LayarDaftar(semua: List<Laporan>, kembali: () -> Unit) {
     var pilihan by remember { mutableIntStateOf(0) }
 
     Surface(modifier = Modifier.fillMaxSize()) {
@@ -45,8 +46,11 @@ fun LayarDaftar(semua: List<String>, kembali: () -> Unit) {
             ) {
                 Text("LaporKampus", fontSize = 28.sp)
                 Text("${semua.size} laporan aktif", color = Color.Gray)
-                semua.take(3).forEach { judul ->
-                    Text(judul, style = MaterialTheme.typography.bodyLarge)
+                semua.take(3).forEach { laporan ->
+                    Column {
+                        Text(laporan.judul, style = MaterialTheme.typography.bodyLarge)
+                        BarisLokasi(lokasi = laporan.lokasi, waktu = laporan.waktu)
+                    }
                 }
             }
             TextButton(onClick = kembali) {

@@ -2,6 +2,7 @@ package ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -27,5 +28,15 @@ fun FormLaporan() {
         Text("${judul.length} dari 40 karakter")
         KolomTeks(label = "Lokasi", value = lokasi, onValueChange = setLokasi)
         KolomTeks(label = "Deskripsi", value = deskripsi, onValueChange = setDeskripsi)
+
+        Button(
+            onClick = {
+                setJudul("")
+                setLokasi("")
+                setDeskripsi("")
+            },
+        ) {
+            Text("Kosongkan")
+        }
     }
 }

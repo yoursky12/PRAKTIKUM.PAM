@@ -36,6 +36,7 @@ import ui.DaftarViewModel
 import ui.DetailLaporanScreen
 import ui.DetailViewModel
 import ui.FormLaporanScreen
+import ui.FormLaporanViewModel
 import ui.LayarAsisten
 import ui.LayarProfil
 
@@ -104,7 +105,10 @@ fun App() {
                 }
 
                 composable<RuteForm> {
+                    val vm = viewModel { FormLaporanViewModel(sumber) }
+
                     FormLaporanScreen(
+                        vm = vm,
                         selesai = {
                             nav.popBackStack()
                         },

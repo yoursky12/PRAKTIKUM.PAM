@@ -86,6 +86,7 @@ fun App() {
 
                     DetailLaporanScreen(
                         state = state,
+                        ubahStatus = vm::ubahStatus,
                         kembali = {
                             nav.popBackStack()
                         },

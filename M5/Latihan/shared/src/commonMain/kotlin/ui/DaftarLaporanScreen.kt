@@ -65,7 +65,7 @@ fun DaftarLaporanScreen(
                     ) {
                         Text(laporan.judul, style = MaterialTheme.typography.titleMedium)
                         Text(laporan.lokasi)
-                        Text("Prioritas: ${laporan.prioritas}")
+                        Text("Prioritas: ${laporan.prioritas} • Status: ${laporan.status}")
                     }
                 }
             }

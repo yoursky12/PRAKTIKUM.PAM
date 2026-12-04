@@ -47,6 +47,9 @@ import ui.FormLaporanScreen
 import ui.FormLaporanViewModel
 import ui.LayarAsisten
 import ui.LayarProfil
+import di.buatDataModule
+import di.uiModule
+import org.koin.compose.KoinApplication
 
 @Composable
 @Preview
@@ -54,7 +57,23 @@ fun App(
     driverFactory: DriverFactory? = null,
     geminiApiKey: String = "",
 ) {
-    MaterialTheme {
+    KoinApplication(application = {
+        modules(
+            buatDataModule(driverFactory = driverFactory, geminiApiKey = geminiApiKey),
+            uiModule,
+        )
+    }) {
+        MaterialTheme {
+            LaporKampusApp(driverFactory = driverFactory, geminiApiKey = geminiApiKey)
+        }
+    }
+}
+
+@Composable
+private fun LaporKampusApp(
+    driverFactory: DriverFactory? = null,
+    geminiApiKey: String = "",
+) {
         val sumber: Sumber<Laporan> = remember(driverFactory) {
             val api = LaporanApi()
             if (driverFactory != null) {
@@ -148,4 +167,3 @@ fun App(
             }
         }
     }
-}

@@ -25,9 +25,9 @@ import latihan.shared.generated.resources.Res
 import latihan.shared.generated.resources.compose_multiplatform
 
 private val contohLaporan = listOf(
-    Laporan("Proyektor mati", "GKU 1 R201", "08.10"),
-    Laporan("AC mati", "GKU 2 R305", "09.20", status = StatusLaporan.Diproses),
-    Laporan("Keran bocor", "Perpustakaan", "10.30", status = StatusLaporan.Selesai)
+    Laporan(1, "Proyektor mati", "GKU 1 R201", "08.10"),
+    Laporan(2, "AC mati", "GKU 2 R305", "09.20", status = StatusLaporan.Diproses),
+    Laporan(3, "Keran bocor", "Perpustakaan", "10.30", status = StatusLaporan.Selesai)
 )
 
 @Composable
@@ -46,8 +46,11 @@ fun App() {
             return@MaterialTheme
         }
         if (bukaDaftar) {
+            val laporanAktif = contohLaporan
+                .filter { it.status != StatusLaporan.Selesai }
+                .sortedByDescending { it.id }
             LayarDaftar(
-                semua = contohLaporan,
+                semua = laporanAktif,
                 kembali = { bukaDaftar = false }
             )
             return@MaterialTheme

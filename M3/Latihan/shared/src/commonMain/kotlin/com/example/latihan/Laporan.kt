@@ -1,6 +1,7 @@
 package com.example.latihan
 
 data class Laporan(
+    val id: Int,
     val judul: String,
     val lokasi: String,
     val waktu: String,

@@ -65,6 +65,15 @@ fun DaftarLaporanScreen(
                 }
             }
 
+            DaftarUiState.Kosong -> {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Belum ada laporan.")
+                    Button(onClick = vm::muat) {
+                        Text("Muat ulang")
+                    }
+                }
+            }
+
             is DaftarUiState.Berhasil -> {
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     items(s.daftar, key = { it.id }) { laporan ->

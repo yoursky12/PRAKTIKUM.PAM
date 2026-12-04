@@ -26,6 +26,5 @@ fun pindahTab(nav: NavHostController, tujuan: Any) {
             saveState = true
         }
         launchSingleTop = true
-        restoreState = true
     }
 }

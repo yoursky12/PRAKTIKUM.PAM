@@ -8,7 +8,6 @@ object RuteBeranda
 @Serializable
 object RuteForm
 
-@Serializable
 data class RuteDetail(val id: Int)
 
 @Serializable

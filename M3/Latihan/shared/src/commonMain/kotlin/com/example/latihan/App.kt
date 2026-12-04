@@ -17,6 +17,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.latihan.ui.ContohModifier
 import com.example.latihan.ui.LayarDaftar
 import com.example.latihan.ui.LayarKartuLaporan
+import com.example.latihan.ui.LayarPerbandinganDaftar
 import com.example.latihan.ui.SapaanPelapor
 import com.example.latihan.ui.TombolAksi
 import org.jetbrains.compose.resources.painterResource
@@ -41,6 +42,11 @@ fun App() {
     MaterialTheme {
         var bukaDaftar by remember { mutableStateOf(false) }
         var bukaKartu by remember { mutableStateOf(false) }
+        var bukaPerbandingan by remember { mutableStateOf(false) }
+        if (bukaPerbandingan) {
+            LayarPerbandinganDaftar(kembali = { bukaPerbandingan = false })
+            return@MaterialTheme
+        }
         if (bukaKartu) {
             LayarKartuLaporan(contohLaporan, kembali = { bukaKartu = false })
             return@MaterialTheme
@@ -71,6 +77,9 @@ fun App() {
             }
             Button(onClick = { bukaKartu = true }) {
                 Text("Buka contoh kartu")
+            }
+            Button(onClick = { bukaPerbandingan = true }) {
+                Text("Bandingkan 200 laporan")
             }
             Button(onClick = { showContent = !showContent }) {
                 Text("Click me!")

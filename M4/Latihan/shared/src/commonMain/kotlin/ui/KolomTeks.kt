@@ -9,10 +9,13 @@ fun KolomTeks(
     label: String,
     value: String,
     onValueChange: (String) -> Unit,
+    pesanGalat: String? = null,
 ) {
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
         label = { Text(label) },
+        isError = pesanGalat != null,
+        supportingText = pesanGalat?.let { pesan -> { Text(pesan) } },
     )
 }

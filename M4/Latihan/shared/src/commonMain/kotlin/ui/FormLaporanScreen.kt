@@ -19,6 +19,7 @@ fun FormLaporanScreen(vm: FormLaporanViewModel = viewModel { FormLaporanViewMode
             label = "Judul",
             value = state.judul,
             onValueChange = vm::ubahJudul,
+            pesanGalat = state.galatJudul,
         )
         KolomTeks(
             label = "Lokasi",

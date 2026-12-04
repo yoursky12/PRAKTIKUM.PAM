@@ -15,5 +15,5 @@ data class FormLaporanUiState(
         get() = if (judul.isNotEmpty() && !judulMemenuhiMinimum) "Minimal 3 huruf" else null
 
     val bisaKirim: Boolean
-        get() = !sedangMengirim && judulMemenuhiMinimum && lokasi.isNotBlank()
+        get() = judul.isNotBlank() && lokasi.isNotBlank() && !sedangMengirim
 }

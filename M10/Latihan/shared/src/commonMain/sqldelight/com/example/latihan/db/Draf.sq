@@ -1,0 +1,15 @@
+CREATE TABLE draf (
+    id INTEGER NOT NULL PRIMARY KEY,
+    judul TEXT NOT NULL,
+    lokasi TEXT NOT NULL
+);
+
+ambil:
+SELECT * FROM draf WHERE id = 1;
+
+simpan:
+INSERT OR REPLACE INTO draf(id, judul, lokasi)
+VALUES (1, ?, ?);
+
+hapus:
+DELETE FROM draf WHERE id = 1;

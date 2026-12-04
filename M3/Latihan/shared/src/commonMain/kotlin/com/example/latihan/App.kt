@@ -14,6 +14,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.latihan.ui.LayarDaftar
 import com.example.latihan.ui.SapaanPelapor
 import com.example.latihan.ui.TombolAksi
 import org.jetbrains.compose.resources.painterResource
@@ -30,6 +31,14 @@ private fun TampilkanSapaan() {
 @Preview
 fun App() {
     MaterialTheme {
+        var bukaDaftar by remember { mutableStateOf(false) }
+        if (bukaDaftar) {
+            LayarDaftar(
+                semua = listOf("Proyektor mati", "AC mati", "Keran bocor"),
+                kembali = { bukaDaftar = false }
+            )
+            return@MaterialTheme
+        }
         var showContent by remember { mutableStateOf(false) }
         Column(
             modifier = Modifier
@@ -40,6 +49,9 @@ fun App() {
         ) {
             TampilkanSapaan()
             TombolAksi()
+            Button(onClick = { bukaDaftar = true }) {
+                Text("Buka daftar laporan")
+            }
             Button(onClick = { showContent = !showContent }) {
                 Text("Click me!")
             }

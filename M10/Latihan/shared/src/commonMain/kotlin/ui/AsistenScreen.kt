@@ -21,9 +21,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun LayarAsisten(vm: AsistenViewModel) {
+fun LayarAsisten(vm: AsistenViewModel = koinViewModel()) {
     var deskripsi by rememberSaveable { mutableStateOf("") }
     var saranDipakai by rememberSaveable { mutableStateOf<String?>(null) }
     val uiState by vm.ui.collectAsState()

@@ -18,11 +18,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import platform.TombolAmbilFoto
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun FormLaporanScreen(
-    vm: FormLaporanViewModel,
     selesai: () -> Unit = {},
+    vm: FormLaporanViewModel = koinViewModel(),
 ) {
     val state by vm.uiState.collectAsState()
 

@@ -23,6 +23,7 @@ import navigation.RuteDetail
 import navigation.RuteForm
 import navigation.RuteProfil
 import navigation.TAB
+import navigation.pindahTab
 import ui.DaftarLaporanScreen
 import ui.DetailLaporanScreen
 import ui.FormLaporanScreen
@@ -43,8 +44,7 @@ fun App() {
                         NavigationBarItem(
                             selected = entry?.destination?.hasRoute(tab.rute::class) == true,
                             onClick = {
-                                // Nomor 2: navigate polos (belum memakai pindahTab)
-                                nav.navigate(tab.rute)
+                                pindahTab(nav, tab.rute)
                             },
                             icon = {
                                 Icon(

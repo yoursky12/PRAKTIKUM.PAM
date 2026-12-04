@@ -3,7 +3,6 @@ package ui
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -20,12 +19,13 @@ fun FormLaporan() {
     // 3. Destructuring: baca lewat judul dan ubah lewat setJudul.
     val (judul, setJudul) = rememberSaveable { mutableStateOf("") }
 
+    val (lokasi, setLokasi) = rememberSaveable { mutableStateOf("") }
+    val (deskripsi, setDeskripsi) = rememberSaveable { mutableStateOf("") }
+
     Column(modifier = Modifier.safeContentPadding()) {
-        TextField(
-            value = judul,
-            onValueChange = setJudul,
-            label = { Text("Judul") },
-        )
+        KolomTeks(label = "Judul", value = judul, onValueChange = setJudul)
         Text("${judul.length} dari 40 karakter")
+        KolomTeks(label = "Lokasi", value = lokasi, onValueChange = setLokasi)
+        KolomTeks(label = "Deskripsi", value = deskripsi, onValueChange = setDeskripsi)
     }
 }

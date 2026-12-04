@@ -47,17 +47,20 @@ fun DaftarLaporanScreen(
             OutlinedButton(onClick = { bukaDetail(7) }) {
                 Text("Detail 7")
             }
+            OutlinedButton(onClick = { bukaDetail(999) }) {
+                Text("Detail 999")
+            }
         }
 
         if (daftar.isEmpty()) {
             Text("Belum ada laporan")
         } else {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                itemsIndexed(daftar) { index, laporan ->
+                itemsIndexed(daftar) { _, laporan ->
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { bukaDetail(index + 1) }
+                            .clickable { bukaDetail(laporan.id) }
                             .padding(vertical = 4.dp),
                     ) {
                         Text(laporan.judul, style = MaterialTheme.typography.titleMedium)

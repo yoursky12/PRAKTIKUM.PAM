@@ -8,9 +8,11 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -26,6 +28,7 @@ import navigation.TAB
 import navigation.pindahTab
 import ui.DaftarLaporanScreen
 import ui.DetailLaporanScreen
+import ui.DetailViewModel
 import ui.FormLaporanScreen
 import ui.LayarAsisten
 import ui.LayarProfil
@@ -76,9 +79,13 @@ fun App() {
 
                 composable<RuteDetail> { entry ->
                     val rute: RuteDetail = entry.toRoute()
+                    val vm = viewModel(key = "detail_${rute.id}") {
+                        DetailViewModel(rute.id)
+                    }
+                    val state by vm.uiState.collectAsState()
 
                     DetailLaporanScreen(
-                        id = rute.id,
+                        state = state,
                         kembali = {
                             nav.popBackStack()
                         },

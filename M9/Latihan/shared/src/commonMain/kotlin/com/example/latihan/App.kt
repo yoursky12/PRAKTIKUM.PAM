@@ -1,5 +1,7 @@
 package com.example.latihan
 
+import ai.AsistenLaporan
+import ai.AsistenPalsu
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -34,6 +36,7 @@ import navigation.RuteForm
 import navigation.RuteProfil
 import navigation.TAB
 import navigation.pindahTab
+import ui.AsistenViewModel
 import ui.DaftarLaporanScreen
 import ui.DaftarViewModel
 import ui.DetailLaporanScreen
@@ -56,6 +59,7 @@ fun App(driverFactory: DriverFactory? = null) {
                 SumberLaporanJaringan(api)
             }
         }
+        val asisten: AsistenLaporan = remember { AsistenPalsu() }
         val nav = rememberNavController()
 
         Scaffold(
@@ -127,7 +131,8 @@ fun App(driverFactory: DriverFactory? = null) {
                 }
 
                 composable<RuteAsisten> {
-                    LayarAsisten()
+                    val vm = viewModel { AsistenViewModel(asisten) }
+                    LayarAsisten(vm = vm)
                 }
 
                 composable<RuteProfil> {

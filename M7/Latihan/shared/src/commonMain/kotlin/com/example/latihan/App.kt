@@ -14,9 +14,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.latihan.db.LaporKampusDb
 import data.Laporan
 import data.Sumber
 import data.SumberLaporanJaringan
+import data.SumberLaporanOffline
+import data.local.DriverFactory
 import data.network.LaporanApi
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
@@ -42,9 +45,17 @@ import ui.LayarProfil
 
 @Composable
 @Preview
-fun App() {
+fun App(driverFactory: DriverFactory? = null) {
     MaterialTheme {
-        val sumber: Sumber<Laporan> = remember { SumberLaporanJaringan(LaporanApi()) }
+        val sumber: Sumber<Laporan> = remember(driverFactory) {
+            val api = LaporanApi()
+            if (driverFactory != null) {
+                val db = LaporKampusDb(driverFactory.createDriver())
+                SumberLaporanOffline(db = db, api = api)
+            } else {
+                SumberLaporanJaringan(api)
+            }
+        }
         val nav = rememberNavController()
 
         Scaffold(

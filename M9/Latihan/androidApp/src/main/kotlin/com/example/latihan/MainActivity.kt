@@ -14,7 +14,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            App(driverFactory = DriverFactory(applicationContext))
+            App(
+                driverFactory = DriverFactory(applicationContext),
+                geminiApiKey = BuildConfig.GEMINI_API_KEY,
+            )
         }
     }
 }

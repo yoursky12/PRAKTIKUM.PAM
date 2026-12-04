@@ -1,5 +1,6 @@
 package com.example.latihan
 
+import ai.AsistenGemini
 import ai.AsistenLaporan
 import ai.AsistenPalsu
 import androidx.compose.foundation.layout.padding
@@ -23,6 +24,7 @@ import data.SumberLaporanJaringan
 import data.SumberLaporanOffline
 import data.local.DriverFactory
 import data.network.LaporanApi
+import data.network.buatClient
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -48,7 +50,10 @@ import ui.LayarProfil
 
 @Composable
 @Preview
-fun App(driverFactory: DriverFactory? = null) {
+fun App(
+    driverFactory: DriverFactory? = null,
+    geminiApiKey: String = "",
+) {
     MaterialTheme {
         val sumber: Sumber<Laporan> = remember(driverFactory) {
             val api = LaporanApi()
@@ -59,7 +64,9 @@ fun App(driverFactory: DriverFactory? = null) {
                 SumberLaporanJaringan(api)
             }
         }
-        val asisten: AsistenLaporan = remember { AsistenPalsu() }
+        val asisten: AsistenLaporan = remember(geminiApiKey) {
+            AsistenGemini(buatClient(), geminiApiKey)
+        }
         val nav = rememberNavController()
 
         Scaffold(
